@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная - Ветеринарная клиника "Друг"</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-heart-pulse"></i>
+                ВетКлиника "Друг"
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Услуги</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="doctors.html">Специалисты</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="prices.html">Цены</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Контакты</a>
+                    </li>
+                </ul>
+                <button class="btn btn-primary ms-3" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+                    <i class="bi bi-calendar-check"></i> Запись на прием
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой секция -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-4 fade-in-up">Забота о ваших питомцах</h1>
+            <p class="lead mb-4 fade-in-up">Профессиональная ветеринарная помощь с любовью и вниманием</p>
+            <div class="row g-3 justify-content-center fade-in-up">
+                <div class="col-auto">
+                    <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+                        <i class="bi bi-calendar-check"></i> Записаться на прием
+                    </button>
+                </div>
+                <div class="col-auto">
+                    <a href="contact.html" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-geo-alt"></i> Как добраться
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="text-center mb-5">Почему выбирают нас</h2>
+            <div class="row g-4">
+                <div class="col-md-3 text-center">
+                    <i class="bi bi-clock-history display-4 text-primary mb-3"></i>
+                    <h5>Работаем 24/7</h5>
+                    <p class="text-muted">Круглосуточная помощь вашим питомцам</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <i class="bi bi-award display-4 text-primary mb-3"></i>
+                    <h5>Опытные врачи</h5>
+                    <p class="text-muted">Специалисты с многолетним опытом</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <i class="bi bi-shield-check display-4 text-primary mb-3"></i>
+                    <h5>Гарантия качества</h5>
+                    <p class="text-muted">Современное оборудование и методы</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <i class="bi bi-heart display-4 text-primary mb-3"></i>
+                    <h5>Любовь к животным</h5>
+                    <p class="text-muted">Индивидуальный подход к каждому пациенту</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основные услуги -->
+    <section class="section-padding bg-light-custom">
+        <div class="container">
+            <h2 class="text-center mb-5">Наши услуги</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body">
+                            <i class="bi bi-heart-pulse display-4 text-primary mb-3"></i>
+                            <h5 class="card-title">Терапия</h5>
+                            <p class="card-text">Диагностика и лечение заболеваний любой сложности</p>
+                            <a href="services.html" class="btn btn-outline-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body">
+                            <i class="bi bi-scissors display-4 text-primary mb-3"></i>
+                            <h5 class="card-title">Хирургия</h5>
+                            <p class="card-text">Операции любой сложности с современным оборудованием</p>
+                            <a href="services.html" class="btn btn-outline-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body">
+                            <i class="bi bi-droplet display-4 text-primary mb-3"></i>
+                            <h5 class="card-title">Вакцинация</h5>
+                            <p class="card-text">Профилактические прививки и вакцинация</p>
+                            <a href="services.html" class="btn btn-outline-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="services.html" class="btn btn-primary">Все услуги</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="text-center mb-5">Наша клиника</h2>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="images/priem.jpg" alt="Приемная клиники">
+                        <div class="gallery-overlay">
+                            <h5>Приемная</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="images/operation.jpg" alt="Операционная">
+                        <div class="gallery-overlay">
+                            <h5>Операционная</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="images/stom.jpg" alt="Стоматологический кабинет">
+                        <div class="gallery-overlay">
+                            <h5>Стоматология</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>ВетКлиника "Друг"</h5>
+                    <p>Забота о ваших питомцах - наша профессия</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Контакты</h5>
+                    <p><i class="bi bi-geo-alt"></i> г. Москва, ул. Пушкина, 1</p>
+                    <p><i class="bi bi-telephone"></i> +7 (495) 123-45-67</p>
+                    <p><i class="bi bi-envelope"></i> info@vetclinic.ru</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Часы работы</h5>
+                    <p>Пн-Пт: 9:00 - 21:00</p>
+                    <p>Сб-Вс: 10:00 - 18:00</p>
+                    <p>Срочная помощь: 24/7</p>
+                </div>
+            </div>
+            <div class="mt-3 pt-3 border-top">
+    <small class="text-muted">
+        <a href="login.html" class="text-light" style="opacity: 0.7;">
+    <i class="bi bi-shield-lock"></i> Админ-вход
+</a>
+        </a>
+    </small>
+</div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно записи -->
+<!-- В модальном окне appointmentModal -->
+<div class="modal fade" id="appointmentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Запись на прием</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="appointmentForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ваше имя *</label>
+                            <input type="text" class="form-control" id="appointmentName" required>
+                            <div class="invalid-feedback">Введите ваше имя</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Телефон *</label>
+                            <input type="tel" class="form-control" id="appointmentPhone" required>
+                            <div class="invalid-feedback">Введите ваш телефон</div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Дата приема *</label>
+                            <input type="date" class="form-control" id="appointmentDate" required>
+                            <div class="invalid-feedback">Выберите дату</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Вид животного *</label>
+                            <select class="form-select" id="appointmentAnimal" required>
+                                <option value="">Выберите животное</option>
+                                <option value="cat">Кошка</option>
+                                <option value="dog">Собака</option>
+                                <option value="other">Другое</option>
+                            </select>
+                            <div class="invalid-feedback">Выберите вид животного</div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Причина обращения</label>
+                        <textarea class="form-control" id="appointmentReason" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Предпочитаемый врач (необязательно)</label>
+                        <select class="form-select" id="appointmentDoctor">
+                            <option value="">Любой доступный врач</option>
+                            <option value="ivanova">Иванова Анна (Терапевт)</option>
+                            <option value="petrov">Петров Сергей (Хирург)</option>
+                            <option value="sidorova">Сидорова Мария (Дерматолог)</option>
+                            <option value="kozlov">Козлов Дмитрий (Реаниматолог)</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                <button type="button" class="btn btn-primary" id="submitAppointment">
+                    Записаться
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

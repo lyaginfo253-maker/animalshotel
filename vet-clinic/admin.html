@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - Записи на прием</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .stats-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #0d6efd;
+        }
+        .table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .status-new { background: #0d6efd; color: white; }
+        .status-confirmed { background: #198754; color: white; }
+        .status-completed { background: #6c757d; color: white; }
+        .status-cancelled { background: #dc3545; color: white; }
+        
+        /* Анимация обновления */
+        @keyframes highlight {
+            0% { background: #ffecb3; }
+            100% { background: transparent; }
+        }
+        .highlight-row {
+            animation: highlight 2s ease-out;
+        }
+        
+        /* Стили для защиты */
+        #loginOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+        }
+        .login-box {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .user-info {
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Оверлей для ввода пароля -->
+    <div id="loginOverlay">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="bi bi-shield-lock display-4 text-primary mb-3"></i>
+                <h3>Админ-панель</h3>
+                <p class="text-muted">Введите пароль для доступа</p>
+            </div>
+            
+            <form id="passwordForm">
+                <div class="mb-3">
+                    <label for="adminPassword" class="form-label">Пароль</label>
+                    <div class="input-group">
+                        <input type="password" 
+                               class="form-control" 
+                               id="adminPassword" 
+                               placeholder="Введите пароль"
+                               required>
+                        <button class="btn btn-outline-secondary" type="button" id="togglePasswordBtn">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <div class="form-text mt-2">
+                        <i class="bi bi-info-circle"></i> По умолчанию: <code>admin123</code>
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-box-arrow-in-right"></i> Войти
+                    </button>
+                    <a href="index.html" class="btn btn-outline-secondary">
+                        <i class="bi bi-house"></i> На главную
+                    </a>
+                </div>
+                
+                <div class="alert alert-danger mt-3" id="passwordError" style="display: none;">
+                    <i class="bi bi-exclamation-triangle"></i> Неверный пароль!
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Основная админ-панель (скрыта до ввода пароля) -->
+    <div id="adminPanel" style="display: none;">
+        <!-- Шапка админки -->
+        <header class="admin-header">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1><i class="bi bi-shield-check"></i> Админ-панель ветеринарной клиники</h1>
+                        <p class="mb-0">Управление записями на прием</p>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <div class="user-info">
+                            <i class="bi bi-person-circle me-1"></i>
+                            <span id="currentUser">Администратор</span>
+                            <button class="btn btn-sm btn-outline-light ms-2" id="logoutBtn">
+                                <i class="bi bi-box-arrow-right"></i>
+                            </button>
+                        </div>
+                        <a href="index.html" class="btn btn-outline-light me-2">
+                            <i class="bi bi-house"></i> На сайт
+                        </a>
+                        <button class="btn btn-light" id="refreshBtn">
+                            <i class="bi bi-arrow-clockwise"></i> Обновить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="container">
+            <!-- Статистика -->
+            <div class="row mb-4" id="statsContainer">
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="totalCount">0</div>
+                        <div>Всего записей</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="newCount">0</div>
+                        <div>Новых</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="todayCount">0</div>
+                        <div>На сегодня</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="lastUpdate">-</div>
+                        <div>Обновлено</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Фильтры -->
+            <div class="card shadow mb-4">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Статус</label>
+                            <select class="form-select" id="filterStatus">
+                                <option value="">Все статусы</option>
+                                <option value="новая">Новая</option>
+                                <option value="подтверждена">Подтверждена</option>
+                                <option value="завершена">Завершена</option>
+                                <option value="отменена">Отменена</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Тип животного</label>
+                            <select class="form-select" id="filterAnimal">
+                                <option value="">Все животные</option>
+                                <option value="cat">Кошки</option>
+                                <option value="dog">Собаки</option>
+                                <option value="other">Другие</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Дата с</label>
+                            <input type="date" class="form-control" id="filterDateFrom">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Дата по</label>
+                            <input type="date" class="form-control" id="filterDateTo">
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <button class="btn btn-primary" id="applyFilter">
+                                <i class="bi bi-funnel"></i> Применить фильтр
+                            </button>
+                            <button class="btn btn-secondary" id="resetFilter">
+                                <i class="bi bi-x-circle"></i> Сбросить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Таблица записей -->
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-calendar-check"></i> Записи на прием
+                    </h5>
+                    <span class="badge bg-light text-primary" id="filteredCount">0 записей</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="appointmentsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Имя</th>
+                                    <th>Телефон</th>
+                                    <th>Дата</th>
+                                    <th>Животное</th>
+                                    <th>Врач</th>
+                                    <th>Статус</th>
+                                    <th>Создано</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentsBody">
+                                <!-- Записи будут здесь -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Если записей нет -->
+                    <div id="noDataMessage" class="text-center py-5" style="display: none;">
+                        <i class="bi bi-calendar-x display-1 text-muted mb-3"></i>
+                        <h4>Записей пока нет</h4>
+                        <p class="text-muted">Когда клиенты будут записываться на прием, записи появятся здесь</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-danger" id="clearAllBtn">
+                        <i class="bi bi-trash"></i> Очистить все записи
+                    </button>
+                    <button class="btn btn-outline-primary" id="exportBtn">
+                        <i class="bi bi-download"></i> Экспорт в JSON
+                    </button>
+                    <button class="btn btn-outline-secondary" id="testDataBtn">
+                        <i class="bi bi-plus-circle"></i> Добавить тестовые данные
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Модальное окно деталей -->
+        <div class="modal fade" id="detailsModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Детали записи</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" id="detailsContent">
+                        <!-- Детали будут здесь -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Загружаем скрипты -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ============================================
+        // СИСТЕМА АУТЕНТИФИКАЦИИ
+        // ============================================
+        
+        const AuthSystem = {
+            // Правильный пароль (в реальном проекте хранить на сервере!)
+            correctPassword: 'admin123',
+            
+            // Время сессии (30 минут)
+            sessionDuration: 30 * 60 * 1000,
+            
+            // Инициализация системы защиты
+            init() {
+                console.log('Инициализация системы защиты...');
+                
+                // Настройка кнопки показа/скрытия пароля
+                document.getElementById('togglePasswordBtn').addEventListener('click', function() {
+                    const passwordInput = document.getElementById('adminPassword');
+                    const icon = this.querySelector('i');
+                    
+                    if (passwordInput.type === 'password') {
+                        passwordInput.type = 'text';
+                        icon.className = 'bi bi-eye-slash';
+                    } else {
+                        passwordInput.type = 'password';
+                        icon.className = 'bi bi-eye';
+                    }
+                });
+                
+                // Обработка формы ввода пароля
+                document.getElementById('passwordForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.checkPassword();
+                });
+                
+                // Автофокус на поле пароля
+                document.getElementById('adminPassword').focus();
+                
+                // Проверка существующей сессии
+                this.checkExistingSession();
+                
+                // Настройка кнопки выхода
+                document.getElementById('logoutBtn').addEventListener('click', () => {
+                    this.logout();
+                });
+                
+                // Защита от закрытия вкладки
+                window.addEventListener('beforeunload', (e) => {
+                    if (this.isAuthenticated()) {
+                        // Можно добавить подтверждение
+                        // e.preventDefault();
+                        // e.returnValue = '';
+                    }
+                });
+            },
+            
+            // Проверка пароля
+            checkPassword() {
+                const password = document.getElementById('adminPassword').value;
+                const errorElement = document.getElementById('passwordError');
+                
+                if (password === this.correctPassword) {
+                    // Успешная авторизация
+                    this.startSession();
+                    this.showAdminPanel();
+                } else {
+                    // Неверный пароль
+                    errorElement.style.display = 'block';
+                    document.getElementById('adminPassword').classList.add('is-invalid');
+                    
+                    // Вибрация (если поддерживается)
+                    if (navigator.vibrate) {
+                        navigator.vibrate(200);
+                    }
+                    
+                    // Сброс через 3 секунды
+                    setTimeout(() => {
+                        errorElement.style.display = 'none';
+                        document.getElementById('adminPassword').classList.remove('is-invalid');
+                    }, 3000);
+                }
+            },
+            
+            // Начало сессии
+            startSession() {
+                const sessionData = {
+                    authenticated: true,
+                    timestamp: Date.now(),
+                    user: 'Администратор'
+                };
+                
+                // Сохраняем в sessionStorage
+                sessionStorage.setItem('vetAdminSession', JSON.stringify(sessionData));
+                
+                console.log('Сессия начата:', sessionData);
+            },
+            
+            // Проверка существующей сессии
+            checkExistingSession() {
+                const sessionData = JSON.parse(sessionStorage.getItem('vetAdminSession') || '{}');
+                const currentTime = Date.now();
+                
+                if (sessionData.authenticated && 
+                    (currentTime - sessionData.timestamp) < this.sessionDuration) {
+                    // Сессия валидна
+                    this.showAdminPanel();
+                    this.updateSessionTimer();
+                } else {
+                    // Сессия истекла или не существует
+                    sessionStorage.removeItem('vetAdminSession');
+                    this.showLoginScreen();
+                }
+            },
+            
+            // Показать экран входа
+            showLoginScreen() {
+                document.getElementById('loginOverlay').style.display = 'flex';
+                document.getElementById('adminPanel').style.display = 'none';
+            },
+            
+            // Показать админ-панель
+            showAdminPanel() {
+                document.getElementById('loginOverlay').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                
+                // Устанавливаем имя пользователя
+                const sessionData = JSON.parse(sessionStorage.getItem('vetAdminSession') || '{}');
+                document.getElementById('currentUser').textContent = sessionData.user || 'Администратор';
+                
+                // Инициализируем админ-панель
+                if (window.VetAdmin) {
+                    VetAdmin.init();
+                }
+            },
+            
+            // Обновление таймера сессии
+            updateSessionTimer() {
+                // Проверяем сессию каждую минуту
+                setInterval(() => {
+                    const sessionData = JSON.parse(sessionStorage.getItem('vetAdminSession') || '{}');
+                    const currentTime = Date.now();
+                    
+                    if (!sessionData.authenticated || 
+                        (currentTime - sessionData.timestamp) >= this.sessionDuration) {
+                        // Сессия истекла
+                        this.logout();
+                    }
+                }, 60000); // Каждую минуту
+                
+                // Предупреждение за 5 минут до конца
+                setTimeout(() => {
+                    if (this.isAuthenticated()) {
+                        this.showSessionWarning();
+                    }
+                }, this.sessionDuration - 5 * 60 * 1000);
+            },
+            
+            // Показать предупреждение об истечении сессии
+            showSessionWarning() {
+                const warning = document.createElement('div');
+                warning.className = 'alert alert-warning alert-dismissible fade show position-fixed';
+                warning.style.cssText = `
+                    bottom: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    min-width: 300px;
+                `;
+                warning.innerHTML = `
+                    <i class="bi bi-clock-history"></i>
+                    <strong>Внимание!</strong> Сессия истекает через 5 минут.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(warning);
+                
+                setTimeout(() => {
+                    if (warning.parentNode) {
+                        warning.remove();
+                    }
+                }, 10000);
+            },
+            
+            // Проверка аутентификации
+            isAuthenticated() {
+                const sessionData = JSON.parse(sessionStorage.getItem('vetAdminSession') || '{}');
+                const currentTime = Date.now();
+                
+                return sessionData.authenticated && 
+                       (currentTime - sessionData.timestamp) < this.sessionDuration;
+            },
+            
+            // Выход из системы
+            logout() {
+                if (confirm('Вы уверены, что хотите выйти?')) {
+                    sessionStorage.removeItem('vetAdminSession');
+                    this.showLoginScreen();
+                    
+                    // Очищаем поле пароля
+                    document.getElementById('adminPassword').value = '';
+                }
+            }
+        };
+        
+        // ============================================
+        // АДМИН-ПАНЕЛЬ (ваш существующий код)
+        // ============================================
+        
+        // Главный объект для админ-панели
+        const VetAdmin = {
+            appointments: [],
+            filteredAppointments: [],
+            
+            // Инициализация
+            init() {
+                console.log('Инициализация админ-панели...');
+                this.loadAppointments();
+                this.setupEventListeners();
+                this.updateLastUpdateTime();
+                
+                // Автообновление каждые 10 секунд
+                setInterval(() => {
+                    this.loadAppointments(true);
+                }, 10000);
+                
+                console.log('Админ-панель готова. Используйте VetAdmin в консоли для отладки.');
+            },
+            
+            // Загрузка записей
+            loadAppointments(silent = false) {
+                try {
+                    const data = localStorage.getItem('vetAppointments');
+                    this.appointments = data ? JSON.parse(data) : [];
+                    this.appointments.sort((a, b) => b.id - a.id); // Сортировка по ID (новые сверху)
+                    
+                    if (!silent) {
+                        console.log('Загружено записей:', this.appointments.length);
+                        this.applyFilters();
+                    }
+                    
+                    return this.appointments;
+                } catch (error) {
+                    console.error('Ошибка загрузки записей:', error);
+                    this.appointments = [];
+                    return [];
+                }
+            },
+            
+            // Обновление статистики
+            updateStats() {
+                const total = this.appointments.length;
+                const newCount = this.appointments.filter(a => a.status === 'новая').length;
+                const today = new Date().toISOString().slice(0, 10);
+                const todayCount = this.appointments.filter(a => a.date === today).length;
+                
+                document.getElementById('totalCount').textContent = total;
+                document.getElementById('newCount').textContent = newCount;
+                document.getElementById('todayCount').textContent = todayCount;
+                document.getElementById('filteredCount').textContent = `${this.filteredAppointments.length} записей`;
+            },
+            
+            // Обновление времени
+            updateLastUpdateTime() {
+                const now = new Date();
+                document.getElementById('lastUpdate').textContent = 
+                    now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            },
+            
+            // Применение фильтров
+            applyFilters() {
+                const statusFilter = document.getElementById('filterStatus').value;
+                const animalFilter = document.getElementById('filterAnimal').value;
+                const dateFrom = document.getElementById('filterDateFrom').value;
+                const dateTo = document.getElementById('filterDateTo').value;
+                
+                this.filteredAppointments = this.appointments.filter(appointment => {
+                    // Фильтр по статусу
+                    if (statusFilter && appointment.status !== statusFilter) return false;
+                    
+                    // Фильтр по животному
+                    if (animalFilter && appointment.animalType !== animalFilter) return false;
+                    
+                    // Фильтр по дате
+                    if (dateFrom && appointment.date < dateFrom) return false;
+                    if (dateTo && appointment.date > dateTo) return false;
+                    
+                    return true;
+                });
+                
+                this.renderTable();
+                this.updateStats();
+            },
+            
+            // Отрисовка таблицы
+            renderTable() {
+                const tbody = document.getElementById('appointmentsBody');
+                const noDataMessage = document.getElementById('noDataMessage');
+                
+                if (this.filteredAppointments.length === 0) {
+                    tbody.innerHTML = '';
+                    noDataMessage.style.display = 'block';
+                    return;
+                }
+                
+                noDataMessage.style.display = 'none';
+                
+                let html = '';
+                
+                this.filteredAppointments.forEach((appointment, index) => {
+                    const animalName = this.getAnimalName(appointment.animalType);
+                    const doctorName = this.getDoctorName(appointment.doctor);
+                    const statusClass = this.getStatusClass(appointment.status);
+                    const statusText = this.getStatusText(appointment.status);
+                    
+                    html += `
+                        <tr data-id="${appointment.id}" id="row-${appointment.id}">
+                            <td><small class="text-muted">${appointment.id}</small></td>
+                            <td><strong>${appointment.name}</strong></td>
+                            <td><a href="tel:${appointment.phone}">${appointment.phone}</a></td>
+                            <td>${appointment.date}</td>
+                            <td>${animalName}</td>
+                            <td>${doctorName}</td>
+                            <td>
+                                <span class="status-badge ${statusClass}">${statusText}</span>
+                            </td>
+                            <td><small>${appointment.timestamp}</small></td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-info view-btn" data-id="${appointment.id}" title="Просмотр">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-success status-btn" data-id="${appointment.id}" title="Изменить статус">
+                                        <i class="bi bi-arrow-clockwise"></i>
+                                    </button>
+                                    <button class="btn btn-danger delete-btn" data-id="${appointment.id}" title="Удалить">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                tbody.innerHTML = html;
+                
+                // Подсвечиваем новые строки
+                const newRows = tbody.querySelectorAll('tr[data-id]');
+                newRows.forEach(row => {
+                    const id = parseInt(row.dataset.id);
+                    const isNew = id > Date.now() - 10000; // Запись создана менее 10 секунд назад
+                    if (isNew) {
+                        row.classList.add('highlight-row');
+                    }
+                });
+            },
+            
+            // Просмотр деталей записи
+            showDetails(id) {
+                const appointment = this.appointments.find(a => a.id === id);
+                if (!appointment) return;
+                
+                const animalName = this.getAnimalName(appointment.animalType);
+                const doctorName = this.getDoctorName(appointment.doctor);
+                const statusClass = this.getStatusClass(appointment.status);
+                const statusText = this.getStatusText(appointment.status);
+                
+                const html = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Информация о клиенте</h6>
+                            <p><strong>Имя:</strong> ${appointment.name}</p>
+                            <p><strong>Телефон:</strong> ${appointment.phone}</p>
+                            <p><strong>Дата записи:</strong> ${appointment.date}</p>
+                            <p><strong>Время записи:</strong> ${appointment.timestamp}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Информация о приеме</h6>
+                            <p><strong>Животное:</strong> ${animalName}</p>
+                            <p><strong>Причина обращения:</strong> ${appointment.reason || 'Не указана'}</p>
+                            <p><strong>Предпочитаемый врач:</strong> ${doctorName}</p>
+                            <p><strong>Статус:</strong> <span class="status-badge ${statusClass}">${statusText}</span></p>
+                            <p><strong>ID записи:</strong> <code>${appointment.id}</code></p>
+                        </div>
+                    </div>
+                    ${appointment.reason ? `
+                    <div class="mt-3">
+                        <h6>Дополнительная информация</h6>
+                        <div class="alert alert-light border">
+                            ${appointment.reason}
+                        </div>
+                    </div>
+                    ` : ''}
+                `;
+                
+                document.getElementById('detailsContent').innerHTML = html;
+                const modal = new bootstrap.Modal(document.getElementById('detailsModal'));
+                modal.show();
+            },
+            
+            // Изменение статуса
+            changeStatus(id) {
+                const appointment = this.appointments.find(a => a.id === id);
+                if (!appointment) return;
+                
+                const statuses = ['новая', 'подтверждена', 'завершена', 'отменена'];
+                const currentIndex = statuses.indexOf(appointment.status);
+                const nextIndex = (currentIndex + 1) % statuses.length;
+                appointment.status = statuses[nextIndex];
+                
+                this.saveAppointments();
+                this.applyFilters();
+                
+                // Подсвечиваем строку
+                const row = document.getElementById(`row-${id}`);
+                if (row) {
+                    row.classList.add('highlight-row');
+                }
+                
+                this.showAlert(`Статус записи #${id} изменен на "${statuses[nextIndex]}"`, 'success');
+            },
+            
+            // Удаление записи
+            deleteAppointment(id) {
+                if (!confirm(`Удалить запись #${id}?`)) return;
+                
+                this.appointments = this.appointments.filter(a => a.id !== id);
+                this.saveAppointments();
+                this.applyFilters();
+                
+                this.showAlert(`Запись #${id} удалена`, 'warning');
+            },
+            
+            // Очистка всех записей
+            clearAllAppointments() {
+                if (!confirm('ВНИМАНИЕ! Это удалит ВСЕ записи. Продолжить?')) return;
+                
+                this.appointments = [];
+                this.saveAppointments();
+                this.applyFilters();
+                
+                this.showAlert('Все записи удалены', 'danger');
+            },
+            
+            // Экспорт в JSON
+            exportToJSON() {
+                const data = JSON.stringify(this.appointments, null, 2);
+                const blob = new Blob([data], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `vet-appointments-${new Date().toISOString().slice(0,10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                
+                this.showAlert('Данные экспортированы в JSON', 'info');
+            },
+            
+            // Добавление тестовых данных
+            addTestData() {
+                const testAppointments = [
+                    {
+                        id: Date.now() + 1,
+                        name: 'Иванов Иван',
+                        phone: '+7 (495) 123-45-67',
+                        date: new Date().toISOString().slice(0, 10),
+                        animalType: 'dog',
+                        reason: 'Ежегодная вакцинация',
+                        doctor: 'ivanova',
+                        status: 'новая',
+                        timestamp: new Date().toLocaleString('ru-RU')
+                    },
+                    {
+                        id: Date.now() + 2,
+                        name: 'Петрова Мария',
+                        phone: '+7 (916) 555-44-33',
+                        date: new Date(Date.now() + 86400000).toISOString().slice(0, 10), // Завтра
+                        animalType: 'cat',
+                        reason: 'Консультация по питанию',
+                        doctor: 'sidorova',
+                        status: 'подтверждена',
+                        timestamp: new Date(Date.now() - 3600000).toLocaleString('ru-RU') // Час назад
+                    },
+                    {
+                        id: Date.now() + 3,
+                        name: 'Сидоров Алексей',
+                        phone: '+7 (903) 777-88-99',
+                        date: new Date(Date.now() + 172800000).toISOString().slice(0, 10), // Послезавтра
+                        animalType: 'other',
+                        reason: 'Обследование попугая',
+                        doctor: 'kozlov',
+                        status: 'завершена',
+                        timestamp: new Date(Date.now() - 86400000).toLocaleString('ru-RU') // Вчера
+                    }
+                ];
+                
+                this.appointments.unshift(...testAppointments);
+                this.saveAppointments();
+                this.applyFilters();
+                
+                this.showAlert('Добавлено 3 тестовые записи', 'success');
+            },
+            
+            // Сохранение записей
+            saveAppointments() {
+                localStorage.setItem('vetAppointments', JSON.stringify(this.appointments));
+                this.updateLastUpdateTime();
+            },
+            
+            // Вспомогательные функции
+            getAnimalName(code) {
+                const animals = { 'cat': 'Кошка', 'dog': 'Собака', 'other': 'Другое' };
+                return animals[code] || code;
+            },
+            
+            getDoctorName(code) {
+                const doctors = {
+                    'ivanova': 'Иванова Анна',
+                    'petrov': 'Петров Сергей',
+                    'sidorova': 'Сидорова Мария',
+                    'kozlov': 'Козлов Дмитрий'
+                };
+                return doctors[code] || code || 'Любой врач';
+            },
+            
+            getStatusClass(status) {
+                const classes = {
+                    'новая': 'status-new',
+                    'подтверждена': 'status-confirmed',
+                    'завершена': 'status-completed',
+                    'отменена': 'status-cancelled'
+                };
+                return classes[status] || '';
+            },
+            
+            getStatusText(status) {
+                const texts = {
+                    'новая': 'Новая',
+                    'подтверждена': 'Подтверждена',
+                    'завершена': 'Завершена',
+                    'отменена': 'Отменена'
+                };
+                return texts[status] || status;
+            },
+            
+            // Показ уведомления
+            showAlert(message, type = 'info') {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+                alertDiv.style.cssText = `
+                    top: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    min-width: 300px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                `;
+                
+                alertDiv.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">${message}</div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+                
+                document.body.appendChild(alertDiv);
+                
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.remove();
+                    }
+                }, 3000);
+            },
+            
+            // Настройка обработчиков событий
+            setupEventListeners() {
+                // Кнопка обновления
+                document.getElementById('refreshBtn').addEventListener('click', () => {
+                    this.loadAppointments();
+                    this.showAlert('Данные обновлены', 'info');
+                });
+                
+                // Фильтры
+                document.getElementById('applyFilter').addEventListener('click', () => {
+                    this.applyFilters();
+                });
+                
+                document.getElementById('resetFilter').addEventListener('click', () => {
+                    document.getElementById('filterStatus').value = '';
+                    document.getElementById('filterAnimal').value = '';
+                    document.getElementById('filterDateFrom').value = '';
+                    document.getElementById('filterDateTo').value = '';
+                    this.applyFilters();
+                });
+                
+                // Кнопки действий
+                document.addEventListener('click', (e) => {
+                    const target = e.target.closest('button');
+                    if (!target) return;
+                    
+                    const id = parseInt(target.dataset.id);
+                    
+                    if (target.classList.contains('view-btn')) {
+                        this.showDetails(id);
+                    } else if (target.classList.contains('status-btn')) {
+                        this.changeStatus(id);
+                    } else if (target.classList.contains('delete-btn')) {
+                        this.deleteAppointment(id);
+                    }
+                });
+                
+                // Кнопки в футере
+                document.getElementById('clearAllBtn').addEventListener('click', () => {
+                    this.clearAllAppointments();
+                });
+                
+                document.getElementById('exportBtn').addEventListener('click', () => {
+                    this.exportToJSON();
+                });
+                
+                document.getElementById('testDataBtn').addEventListener('click', () => {
+                    this.addTestData();
+                });
+            }
+        };
+        
+        // ============================================
+        // ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Инициализируем систему защиты
+            AuthSystem.init();
+            
+            // Экспортируем объекты для отладки
+            window.VetAdmin = VetAdmin;
+            window.AuthSystem = AuthSystem;
+            
+            // Функции для консоли
+            window.checkStorage = function() {
+                const data = localStorage.getItem('vetAppointments');
+                const appointments = data ? JSON.parse(data) : [];
+                console.log('Записи в localStorage:', appointments);
+                console.log('Всего записей:', appointments.length);
+                return appointments;
+            };
+            
+            console.log('Система защиты загружена.');
+            console.log('Используйте:');
+            console.log('- VetAdmin - объект админки');
+            console.log('- AuthSystem - объект аутентификации');
+            console.log('- checkStorage() - проверить записи');
+            console.log('Пароль по умолчанию: admin123');
+        });
+    </script>
+</body>
+</html>

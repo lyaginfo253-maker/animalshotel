@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Ветеринарная клиника "Друг"</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-heart-pulse"></i>
+                ВетКлиника "Друг"
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Услуги</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="doctors.html">Специалисты</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="prices.html">Цены</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">Контакты</a>
+                    </li>
+                </ul>
+                <button class="btn btn-primary ms-3" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+                    <i class="bi bi-calendar-check"></i> Запись на прием
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Заголовок страницы -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="display-4">Контакты</h1>
+            <p class="lead">Мы всегда рады помочь вашему питомцу</p>
+        </div>
+    </section>
+
+    <!-- Контакты и форма -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row">
+                <!-- Контактная информация -->
+                <div class="col-md-5">
+                    <div class="contact-info">
+                        <h3 class="mb-4">Контактная информация</h3>
+                        
+                        <div class="contact-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <div>
+                                <h5>Адрес</h5>
+                                <p>г. Москва, ул. Пушкина, д. 1<br>Вход со двора</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="bi bi-telephone"></i>
+                            <div>
+                                <h5>Телефоны</h5>
+                                <p>Основной: +7 (495) 123-45-67<br>Срочная помощь: +7 (495) 123-45-68</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="bi bi-envelope"></i>
+                            <div>
+                                <h5>Email</h5>
+                                <p>info@vetclinic.ru<br>emergency@vetclinic.ru</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="bi bi-clock"></i>
+                            <div>
+                                <h5>Часы работы</h5>
+                                <p>Пн-Пт: 9:00 - 21:00<br>Сб-Вс: 10:00 - 18:00<br>Срочная помощь: 24/7</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <h5>Экстренная помощь</h5>
+                            <a href="tel:+74951234568" class="btn btn-danger btn-lg w-100">
+                                <i class="bi bi-telephone"></i> Срочный вызов
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Форма обратной связи -->
+                <div class="col-md-7">
+                    <div class="contact-form">
+                        <h3 class="mb-4">Обратная связь</h3>
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Ваше имя *</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Телефон *</label>
+                                    <input type="tel" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Тип обращения</label>
+                                <select class="form-select">
+                                    <option value="">Выберите тип обращения</option>
+                                    <option value="question">Вопрос</option>
+                                    <option value="appointment">Запись на прием</option>
+                                    <option value="emergency">Срочная помощь</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Сообщение *</label>
+                                <textarea class="form-control" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                Отправить сообщение
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Карта -->
+    <section class="pb-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Как добраться</h3>
+                    <div class="map-container">
+                        <!-- Заглушка для карты -->
+                        <div style="background: #f8f9fa; height: 400px; display: flex; align-items: center; justify-content: center;">
+                            <div class="text-center">
+                                <i class="bi bi-map display-1 text-muted mb-3"></i>
+                                <h5>Карта расположения клиники</h5>
+                                <p class="text-muted">г. Москва, ул. Пушкина, д. 1</p>
+                                <p class="text-muted">Ближайшее метро: Пушкинская (5 минут пешком)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-padding bg-light-custom">
+        <div class="container">
+            <h2 class="text-center mb-5">Часто задаваемые вопросы</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    Как подготовить питомца к визиту в клинику?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Не кормите животное за 4-6 часов до визита, обеспечьте доступ к воде. Возьмите с собой ветеринарный паспорт и предыдущие медицинские документы.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Работаете ли вы с экзотическими животными?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Да, наши специалисты имеют опыт работы с птицами, грызунами, рептилиями и другими экзотическими животными.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Можно ли получить консультацию по телефону?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Да, мы предоставляем бесплатные первичные консультации по телефону. Однако для точной диагностики рекомендуем очный осмотр.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>ВетКлиника "Друг"</h5>
+                    <p>Забота о ваших питомцах - наша профессия</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Контакты</h5>
+                    <p><i class="bi bi-geo-alt"></i> г. Москва, ул. Пушкина, 1</p>
+                    <p><i class="bi bi-telephone"></i> +7 (495) 123-45-67</p>
+                    <p><i class="bi bi-envelope"></i> info@vetclinic.ru</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Часы работы</h5>
+                    <p>Пн-Пт: 9:00 - 21:00</p>
+                    <p>Сб-Вс: 10:00 - 18:00</p>
+                    <p>Срочная помощь: 24/7</p>
+                </div>
+            </div>
+            <div class="mt-3 pt-3 border-top">
+    <small class="text-muted">
+        <a href="admin.html" class="text-light" style="opacity: 0.7;">
+            <i class="bi bi-shield-lock"></i> Админ-панель
+        </a>
+    </small>
+</div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно записи -->
+    <div class="modal fade" id="appointmentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Запись на прием</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="appointmentForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ваше имя *</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Телефон *</label>
+                                <input type="tel" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Дата приема *</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Вид животного *</label>
+                                <select class="form-select" required>
+                                    <option value="">Выберите животное</option>
+                                    <option value="cat">Кошка</option>
+                                    <option value="dog">Собака</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Причина обращения</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" form="appointmentForm" class="btn btn-primary">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

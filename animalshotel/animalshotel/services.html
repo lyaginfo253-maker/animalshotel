@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги - ЗооОтель "Уютный Дом"</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-house-heart"></i>
+                ЗооОтель "Уютный Дом"
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="services.html">Услуги</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="rooms.html">Номера</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="prices.html">Цены</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Галерея</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Контакты</a>
+                    </li>
+                </ul>
+                <button class="btn btn-primary ms-3" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                    <i class="bi bi-calendar-plus"></i> Забронировать
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Заголовок страницы -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="display-4">Наши услуги</h1>
+            <p class="lead">Полный комплекс услуг для комфорта вашего питомца</p>
+        </div>
+    </section>
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-top: 76px;
+        }
+    </style>
+
+    <!-- Основные услуги -->
+    <section class="section-padding">
+        <div class="container">
+            <!-- Проживание -->
+            <div class="row align-items-center mb-5">
+                <div class="col-md-6">
+                    <img src="images/services/accommodation.jpg" alt="Проживание" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-md-6">
+                    <h2 class="mb-4">Проживание</h2>
+                    <p class="lead">Комфортное размещение на любой срок</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> Размещение в индивидуальных номерах</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> 4-разовое кормление</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> Смена воды 3 раза в день</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> Ежедневная уборка номера</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> Контроль здоровья</li>
+                    </ul>
+                    <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                        Забронировать
+                    </button>
+                </div>
+            </div>
+
+            <!-- Выгул -->
+            <div class="row align-items-center mb-5 flex-md-row-reverse">
+                <div class="col-md-6">
+                    <img src="images/services/walking.jpg" alt="Выгул" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-md-6">
+                    <h2 class="mb-4">Выгул и прогулки</h2>
+                    <p class="lead">Активные прогулки на свежем воздухе</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> Индивидуальные прогулки 3 раза в день</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> Огороженная безопасная территория</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> Игры и физическая активность</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> Дрессировка во время прогулок</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> Социализация с другими животными</li>
+                    </ul>
+                    <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                        Забронировать
+                    </button>
+                </div>
+            </div>
+
+            <!-- Груминг -->
+            <div class="row align-items-center mb-5">
+                <div class="col-md-6">
+                    <img src="images/services/grooming.jpg" alt="Груминг" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-md-6">
+                    <h2 class="mb-4">Груминг</h2>
+                    <p class="lead">Профессиональный уход за внешностью</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> Стрижка и тримминг</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> Мытье и сушка профессиональной косметикой</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> Уход за когтями</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> Чистка ушей и зубов</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-primary-custom me-2"></i> Удаление колтунов</li>
+                    </ul>
+                    <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                        Записаться
+                    </button>
+                </div>
+            </div>
+
+            <!-- Дополнительные услуги -->
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="section-title">Дополнительные услуги</h2>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card service-card text-center h-100">
+                        <div class="card-body">
+                            <i class="bi bi-camera-video icon-large"></i>
+                            <h5>Онлайн-трансляция</h5>
+                            <p>Наблюдайте за питомцем через камеру в реальном времени</p>
+                            <p class="text-primary-custom fw-bold">500 ₽/день</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card service-card text-center h-100">
+                        <div class="card-body">
+                            <i class="bi bi-truck icon-large"></i>
+                            <h5>Трансфер</h5>
+                            <p>Доставка питомца от/до дома или ветеринара</p>
+                            <p class="text-primary-custom fw-bold">от 1000 ₽</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card service-card text-center h-100">
+                        <div class="card-body">
+                            <i class="bi bi-heart-pulse icon-large"></i>
+                            <h5>Ветеринарный уход</h5>
+                            <p>Консультации, процедуры, наблюдение ветеринара</p>
+                            <p class="text-primary-custom fw-bold">от 1500 ₽</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>ЗооОтель "Уютный Дом"</h5>
+                    <p>Любящий дом для ваших питомцев на время вашего отсутствия</p>
+                    <div class="mt-3">
+                        <a href="#" class="text-light me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-telegram"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Контакты</h5>
+                    <p><i class="bi bi-geo-alt"></i> г. Москва, ул. Лесная, 15</p>
+                    <p><i class="bi bi-telephone"></i> +7 (495) 123-45-67</p>
+                    <p><i class="bi bi-envelope"></i> info@pet-hotel.ru</p>
+                    <p><i class="bi bi-clock"></i> Круглосуточно</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Быстрые ссылки</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="services.html" class="text-light">Услуги</a></li>
+                        <li><a href="rooms.html" class="text-light">Номера</a></li>
+                        <li><a href="prices.html" class="text-light">Цены</a></li>
+                        <li><a href="gallery.html" class="text-light">Галерея</a></li>
+                        <li><a href="contact.html" class="text-light">Контакты</a></li>
+                        <li><a href="login.html" class="text-light">Админ-панель</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <small>&copy; 2023 ЗооОтель "Уютный Дом". Все права защищены.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно бронирования -->
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Бронирование места</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bookingForm">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Ваше имя *</label>
+            <input type="text" class="form-control" name="customerName" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Телефон *</label>
+            <input type="tel" class="form-control" name="phone" required>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Дата заезда *</label>
+            <input type="date" class="form-control" name="checkIn" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Дата выезда *</label>
+            <input type="date" class="form-control" name="checkOut" required>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Вид животного *</label>
+            <select class="form-select" name="petType" required>
+                <option value="">Выберите животное</option>
+                <option value="dog">Собака</option>
+                <option value="cat">Кошка</option>
+                <option value="small">Мелкие животные</option>
+                <option value="bird">Птицы</option>
+                <option value="other">Другое</option>
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Тип номера *</label>
+            <select class="form-select" name="roomType" required>
+                <option value="">Выберите номер</option>
+                <option value="standard">Стандарт</option>
+                <option value="comfort">Комфорт</option>
+                <option value="lux">Люкс</option>
+            </select>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Особые пожелания</label>
+        <textarea class="form-control" name="specialRequests" rows="3" placeholder="Диета, режим, особенности поведения..."></textarea>
+    </div>
+</form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" form="bookingForm" class="btn btn-primary">Забронировать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

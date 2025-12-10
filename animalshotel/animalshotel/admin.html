@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - ЗооОтель "Уютный Дом"</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .stats-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .status-new { background: #0d6efd; color: white; }
+        .status-confirmed { background: #198754; color: white; }
+        .status-active { background: #ffc107; color: black; }
+        .status-completed { background: #6c757d; color: white; }
+        .status-cancelled { background: #dc3545; color: white; }
+        
+        /* Анимация обновления */
+        @keyframes highlight {
+            0% { background: #ffecb3; }
+            100% { background: transparent; }
+        }
+        .highlight-row {
+            animation: highlight 2s ease-out;
+        }
+        
+        /* Стили для защиты */
+        #loginOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+        }
+        .login-box {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .user-info {
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Оверлей для ввода пароля -->
+    <div id="loginOverlay">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="bi bi-shield-lock display-4 text-primary-custom mb-3"></i>
+                <h3>Админ-панель отеля</h3>
+                <p class="text-muted">Введите пароль для доступа</p>
+            </div>
+            
+            <form id="passwordForm">
+                <div class="mb-3">
+                    <label for="adminPassword" class="form-label">Пароль</label>
+                    <div class="input-group">
+                        <input type="password" 
+                               class="form-control" 
+                               id="adminPassword" 
+                               placeholder="Введите пароль"
+                               required>
+                        <button class="btn btn-outline-secondary" type="button" id="togglePasswordBtn">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <div class="form-text mt-2">
+                        <i class="bi bi-info-circle"></i> По умолчанию: <code>hotel123</code>
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-box-arrow-in-right"></i> Войти
+                    </button>
+                    <a href="index.html" class="btn btn-outline-secondary">
+                        <i class="bi bi-house"></i> На главную
+                    </a>
+                </div>
+                
+                <div class="alert alert-danger mt-3" id="passwordError" style="display: none;">
+                    <i class="bi bi-exclamation-triangle"></i> Неверный пароль!
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Основная админ-панель (скрыта до ввода пароля) -->
+    <div id="adminPanel" style="display: none;">
+        <!-- Шапка админки -->
+        <header class="admin-header">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1><i class="bi bi-house-heart"></i> Админ-панель зооотеля</h1>
+                        <p class="mb-0">Управление бронированиями и клиентами</p>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <div class="user-info">
+                            <i class="bi bi-person-circle me-1"></i>
+                            <span id="currentUser">Администратор</span>
+                            <button class="btn btn-sm btn-outline-light ms-2" id="logoutBtn">
+                                <i class="bi bi-box-arrow-right"></i>
+                            </button>
+                        </div>
+                        <a href="index.html" class="btn btn-outline-light me-2">
+                            <i class="bi bi-house"></i> На сайт
+                        </a>
+                        <button class="btn btn-light" id="refreshBtn">
+                            <i class="bi bi-arrow-clockwise"></i> Обновить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="container">
+            <!-- Статистика -->
+            <div class="row mb-4" id="statsContainer">
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="totalCount">0</div>
+                        <div>Всего бронирований</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="activeCount">0</div>
+                        <div>Текущие гости</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="newCount">0</div>
+                        <div>Новые заявки</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="todayCount">0</div>
+                        <div>Заселения сегодня</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Фильтры -->
+            <div class="card shadow mb-4">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Статус</label>
+                            <select class="form-select" id="filterStatus">
+                                <option value="">Все статусы</option>
+                                <option value="новая">Новая заявка</option>
+                                <option value="подтверждена">Подтверждена</option>
+                                <option value="активна">Активна (питомец в отеле)</option>
+                                <option value="завершена">Завершена</option>
+                                <option value="отменена">Отменена</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Тип животного</label>
+                            <select class="form-select" id="filterAnimal">
+                                <option value="">Все животные</option>
+                                <option value="dog">Собаки</option>
+                                <option value="cat">Кошки</option>
+                                <option value="small">Мелкие животные</option>
+                                <option value="bird">Птицы</option>
+                                <option value="other">Другие</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Тип номера</label>
+                            <select class="form-select" id="filterRoom">
+                                <option value="">Все номера</option>
+                                <option value="standard">Стандарт</option>
+                                <option value="comfort">Комфорт</option>
+                                <option value="lux">Люкс</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Дата заезда</label>
+                            <input type="date" class="form-control" id="filterDate">
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <button class="btn btn-primary" id="applyFilter">
+                                <i class="bi bi-funnel"></i> Применить фильтр
+                            </button>
+                            <button class="btn btn-secondary" id="resetFilter">
+                                <i class="bi bi-x-circle"></i> Сбросить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Таблица бронирований -->
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-calendar-check"></i> Бронирования
+                    </h5>
+                    <span class="badge bg-light text-primary" id="filteredCount">0 записей</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="bookingsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Клиент</th>
+                                    <th>Телефон</th>
+                                    <th>Даты</th>
+                                    <th>Питомец</th>
+                                    <th>Номер</th>
+                                    <th>Статус</th>
+                                    <th>Забронировано</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsBody">
+                                <!-- Бронирования будут здесь -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Если записей нет -->
+                    <div id="noDataMessage" class="text-center py-5" style="display: none;">
+                        <i class="bi bi-calendar-x display-1 text-muted mb-3"></i>
+                        <h4>Бронирований пока нет</h4>
+                        <p class="text-muted">Когда клиенты будут бронировать номера, они появятся здесь</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-danger" id="clearAllBtn">
+                        <i class="bi bi-trash"></i> Очистить все записи
+                    </button>
+                    <button class="btn btn-outline-primary" id="exportBtn">
+                        <i class="bi bi-download"></i> Экспорт в JSON
+                    </button>
+                    <button class="btn btn-outline-secondary" id="testDataBtn">
+                        <i class="bi bi-plus-circle"></i> Добавить тестовые данные
+                    </button>
+                </div>
+            </div>
+
+            <!-- Статистика по животным -->
+            <div class="row mt-5">
+                <div class="col-md-6">
+                    <div class="card shadow">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-bar-chart"></i> Статистика по животным</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <canvas id="animalChart" height="200"></canvas>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled" id="animalStats">
+                                        <!-- Статистика будет здесь -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card shadow">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-cash-stack"></i> Статистика по номерам</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <canvas id="roomChart" height="200"></canvas>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled" id="roomStats">
+                                        <!-- Статистика будет здесь -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Модальное окно деталей -->
+        <div class="modal fade" id="detailsModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Детали бронирования</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" id="detailsContent">
+                        <!-- Детали будут здесь -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Загружаем скрипты -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // ============================================
+        // СИСТЕМА АУТЕНТИФИКАЦИИ
+        // ============================================
+        
+        const AuthSystem = {
+            correctPassword: 'hotel123',
+            sessionDuration: 30 * 60 * 1000,
+            
+            init() {
+                console.log('Инициализация системы защиты...');
+                
+                document.getElementById('togglePasswordBtn').addEventListener('click', function() {
+                    const passwordInput = document.getElementById('adminPassword');
+                    const icon = this.querySelector('i');
+                    
+                    if (passwordInput.type === 'password') {
+                        passwordInput.type = 'text';
+                        icon.className = 'bi bi-eye-slash';
+                    } else {
+                        passwordInput.type = 'password';
+                        icon.className = 'bi bi-eye';
+                    }
+                });
+                
+                document.getElementById('passwordForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.checkPassword();
+                });
+                
+                document.getElementById('adminPassword').focus();
+                this.checkExistingSession();
+                document.getElementById('logoutBtn').addEventListener('click', () => {
+                    this.logout();
+                });
+            },
+            
+            checkPassword() {
+                const password = document.getElementById('adminPassword').value;
+                const errorElement = document.getElementById('passwordError');
+                
+                if (password === this.correctPassword) {
+                    this.startSession();
+                    this.showAdminPanel();
+                } else {
+                    errorElement.style.display = 'block';
+                    document.getElementById('adminPassword').classList.add('is-invalid');
+                    
+                    if (navigator.vibrate) {
+                        navigator.vibrate(200);
+                    }
+                    
+                    setTimeout(() => {
+                        errorElement.style.display = 'none';
+                        document.getElementById('adminPassword').classList.remove('is-invalid');
+                    }, 3000);
+                }
+            },
+            
+            startSession() {
+                const sessionData = {
+                    authenticated: true,
+                    timestamp: Date.now(),
+                    user: 'Администратор отеля'
+                };
+                
+                sessionStorage.setItem('hotelAdminSession', JSON.stringify(sessionData));
+                console.log('Сессия начата:', sessionData);
+            },
+            
+            checkExistingSession() {
+                const sessionData = JSON.parse(sessionStorage.getItem('hotelAdminSession') || '{}');
+                const currentTime = Date.now();
+                
+                if (sessionData.authenticated && 
+                    (currentTime - sessionData.timestamp) < this.sessionDuration) {
+                    this.showAdminPanel();
+                    this.updateSessionTimer();
+                } else {
+                    sessionStorage.removeItem('hotelAdminSession');
+                    this.showLoginScreen();
+                }
+            },
+            
+            showLoginScreen() {
+                document.getElementById('loginOverlay').style.display = 'flex';
+                document.getElementById('adminPanel').style.display = 'none';
+            },
+            
+            showAdminPanel() {
+                document.getElementById('loginOverlay').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                
+                const sessionData = JSON.parse(sessionStorage.getItem('hotelAdminSession') || '{}');
+                document.getElementById('currentUser').textContent = sessionData.user || 'Администратор';
+                
+                if (window.PetHotelAdmin) {
+                    PetHotelAdmin.init();
+                }
+            },
+            
+            updateSessionTimer() {
+                setInterval(() => {
+                    const sessionData = JSON.parse(sessionStorage.getItem('hotelAdminSession') || '{}');
+                    const currentTime = Date.now();
+                    
+                    if (!sessionData.authenticated || 
+                        (currentTime - sessionData.timestamp) >= this.sessionDuration) {
+                        this.logout();
+                    }
+                }, 60000);
+                
+                setTimeout(() => {
+                    if (this.isAuthenticated()) {
+                        this.showSessionWarning();
+                    }
+                }, this.sessionDuration - 5 * 60 * 1000);
+            },
+            
+            showSessionWarning() {
+                const warning = document.createElement('div');
+                warning.className = 'alert alert-warning alert-dismissible fade show position-fixed';
+                warning.style.cssText = `
+                    bottom: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    min-width: 300px;
+                `;
+                warning.innerHTML = `
+                    <i class="bi bi-clock-history"></i>
+                    <strong>Внимание!</strong> Сессия истекает через 5 минут.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(warning);
+                
+                setTimeout(() => {
+                    if (warning.parentNode) {
+                        warning.remove();
+                    }
+                }, 10000);
+            },
+            
+            isAuthenticated() {
+                const sessionData = JSON.parse(sessionStorage.getItem('hotelAdminSession') || '{}');
+                const currentTime = Date.now();
+                
+                return sessionData.authenticated && 
+                       (currentTime - sessionData.timestamp) < this.sessionDuration;
+            },
+            
+            logout() {
+                if (confirm('Вы уверены, что хотите выйти?')) {
+                    sessionStorage.removeItem('hotelAdminSession');
+                    this.showLoginScreen();
+                    document.getElementById('adminPassword').value = '';
+                }
+            }
+        };
+        
+        // ============================================
+        // АДМИН-ПАНЕЛЬ ОТЕЛЯ
+        // ============================================
+        
+        const PetHotelAdmin = {
+            bookings: [],
+            filteredBookings: [],
+            
+            init() {
+                console.log('Инициализация админ-панели отеля...');
+                this.loadBookings();
+                this.setupEventListeners();
+                this.updateStats();
+                
+                setInterval(() => {
+                    this.loadBookings(true);
+                }, 10000);
+                
+                console.log('Админ-панель отеля готова.');
+            },
+            
+            loadBookings(silent = false) {
+                try {
+                    const data = localStorage.getItem('petHotelBookings');
+                    this.bookings = data ? JSON.parse(data) : [];
+                    this.bookings.sort((a, b) => b.id - a.id);
+                    
+                    if (!silent) {
+                        console.log('Загружено бронирований:', this.bookings.length);
+                        this.applyFilters();
+                        this.updateCharts();
+                    }
+                    
+                    return this.bookings;
+                } catch (error) {
+                    console.error('Ошибка загрузки бронирований:', error);
+                    this.bookings = [];
+                    return [];
+                }
+            },
+            
+            updateStats() {
+                const total = this.bookings.length;
+                const newCount = this.bookings.filter(b => b.status === 'новая').length;
+                const activeCount = this.bookings.filter(b => b.status === 'активна').length;
+                const today = new Date().toISOString().slice(0, 10);
+                const todayCount = this.bookings.filter(b => b.checkIn === today).length;
+                
+                document.getElementById('totalCount').textContent = total;
+                document.getElementById('newCount').textContent = newCount;
+                document.getElementById('activeCount').textContent = activeCount;
+                document.getElementById('todayCount').textContent = todayCount;
+                document.getElementById('filteredCount').textContent = `${this.filteredBookings.length} записей`;
+            },
+            
+            applyFilters() {
+                const statusFilter = document.getElementById('filterStatus').value;
+                const animalFilter = document.getElementById('filterAnimal').value;
+                const roomFilter = document.getElementById('filterRoom').value;
+                const dateFilter = document.getElementById('filterDate').value;
+                
+                this.filteredBookings = this.bookings.filter(booking => {
+                    if (statusFilter && booking.status !== statusFilter) return false;
+                    if (animalFilter && booking.petType !== animalFilter) return false;
+                    if (roomFilter && booking.roomType !== roomFilter) return false;
+                    if (dateFilter && booking.checkIn !== dateFilter) return false;
+                    return true;
+                });
+                
+                this.renderTable();
+                this.updateStats();
+            },
+            
+            renderTable() {
+                const tbody = document.getElementById('bookingsBody');
+                const noDataMessage = document.getElementById('noDataMessage');
+                
+                if (this.filteredBookings.length === 0) {
+                    tbody.innerHTML = '';
+                    noDataMessage.style.display = 'block';
+                    return;
+                }
+                
+                noDataMessage.style.display = 'none';
+                
+                let html = '';
+                
+                this.filteredBookings.forEach((booking, index) => {
+                    const animalName = this.getAnimalName(booking.petType);
+                    const roomName = this.getRoomName(booking.roomType);
+                    const statusClass = this.getStatusClass(booking.status);
+                    const statusText = this.getStatusText(booking.status);
+                    
+                    html += `
+                        <tr data-id="${booking.id}" id="row-${booking.id}">
+                            <td><small class="text-muted">#${booking.id}</small></td>
+                            <td><strong>${booking.customerName}</strong></td>
+                            <td><a href="tel:${booking.phone}">${booking.phone}</a></td>
+                            <td>
+                                <small>${booking.checkIn} → ${booking.checkOut}</small><br>
+                                <span class="badge bg-light text-dark">${this.calculateDays(booking.checkIn, booking.checkOut)} дн.</span>
+                            </td>
+                            <td>${animalName}</td>
+                            <td>${roomName}</td>
+                            <td>
+                                <span class="status-badge ${statusClass}">${statusText}</span>
+                            </td>
+                            <td><small>${booking.timestamp}</small></td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-info view-btn" data-id="${booking.id}" title="Просмотр">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-success status-btn" data-id="${booking.id}" title="Изменить статус">
+                                        <i class="bi bi-arrow-clockwise"></i>
+                                    </button>
+                                    <button class="btn btn-danger delete-btn" data-id="${booking.id}" title="Удалить">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                tbody.innerHTML = html;
+                
+                const newRows = tbody.querySelectorAll('tr[data-id]');
+                newRows.forEach(row => {
+                    const id = parseInt(row.dataset.id);
+                    const isNew = id > Date.now() - 10000;
+                    if (isNew) {
+                        row.classList.add('highlight-row');
+                    }
+                });
+            },
+            
+            calculateDays(checkIn, checkOut) {
+                const start = new Date(checkIn);
+                const end = new Date(checkOut);
+                const diffTime = Math.abs(end - start);
+                return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            },
+            
+            showDetails(id) {
+                const booking = this.bookings.find(b => b.id === id);
+                if (!booking) return;
+                
+                const animalName = this.getAnimalName(booking.petType);
+                const roomName = this.getRoomName(booking.roomType);
+                const statusClass = this.getStatusClass(booking.status);
+                const statusText = this.getStatusText(booking.status);
+                const days = this.calculateDays(booking.checkIn, booking.checkOut);
+                
+                const html = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Информация о клиенте</h6>
+                            <p><strong>Имя:</strong> ${booking.customerName}</p>
+                            <p><strong>Телефон:</strong> ${booking.phone}</p>
+                            <p><strong>Дата бронирования:</strong> ${booking.timestamp}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Информация о бронировании</h6>
+                            <p><strong>Даты:</strong> ${booking.checkIn} → ${booking.checkOut} (${days} дней)</p>
+                            <p><strong>Питомец:</strong> ${animalName}</p>
+                            <p><strong>Номер:</strong> ${roomName}</p>
+                            <p><strong>Статус:</strong> <span class="status-badge ${statusClass}">${statusText}</span></p>
+                            <p><strong>ID бронирования:</strong> <code>#${booking.id}</code></p>
+                        </div>
+                    </div>
+                    ${booking.specialRequests ? `
+                    <div class="mt-3">
+                        <h6>Особые пожелания</h6>
+                        <div class="alert alert-light border">
+                            ${booking.specialRequests}
+                        </div>
+                    </div>
+                    ` : ''}
+                    <div class="mt-3">
+                        <h6>Действия</h6>
+                        <button class="btn btn-outline-primary" onclick="window.open('tel:${booking.phone}')">
+                            <i class="bi bi-telephone"></i> Позвонить клиенту
+                        </button>
+                    </div>
+                `;
+                
+                document.getElementById('detailsContent').innerHTML = html;
+                const modal = new bootstrap.Modal(document.getElementById('detailsModal'));
+                modal.show();
+            },
+            
+            changeStatus(id) {
+                const booking = this.bookings.find(b => b.id === id);
+                if (!booking) return;
+                
+                const statuses = ['новая', 'подтверждена', 'активна', 'завершена', 'отменена'];
+                const currentIndex = statuses.indexOf(booking.status);
+                const nextIndex = (currentIndex + 1) % statuses.length;
+                booking.status = statuses[nextIndex];
+                
+                this.saveBookings();
+                this.applyFilters();
+                
+                const row = document.getElementById(`row-${id}`);
+                if (row) {
+                    row.classList.add('highlight-row');
+                }
+                
+                this.showAlert(`Статус бронирования #${id} изменен на "${statuses[nextIndex]}"`, 'success');
+            },
+            
+            deleteBooking(id) {
+                if (!confirm(`Удалить бронирование #${id}?`)) return;
+                
+                this.bookings = this.bookings.filter(b => b.id !== id);
+                this.saveBookings();
+                this.applyFilters();
+                
+                this.showAlert(`Бронирование #${id} удалено`, 'warning');
+            },
+            
+            clearAllBookings() {
+                if (!confirm('ВНИМАНИЕ! Это удалит ВСЕ бронирования. Продолжить?')) return;
+                
+                this.bookings = [];
+                this.saveBookings();
+                this.applyFilters();
+                
+                this.showAlert('Все бронирования удалены', 'danger');
+            },
+            
+            exportToJSON() {
+                const data = JSON.stringify(this.bookings, null, 2);
+                const blob = new Blob([data], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `hotel-bookings-${new Date().toISOString().slice(0,10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                
+                this.showAlert('Данные экспортированы в JSON', 'info');
+            },
+            
+            addTestData() {
+                const today = new Date();
+                const tomorrow = new Date(today);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                const nextWeek = new Date(today);
+                nextWeek.setDate(nextWeek.getDate() + 7);
+                
+                const testBookings = [
+                    {
+                        id: Date.now() + 1,
+                        customerName: 'Иванов Иван',
+                        phone: '+7 (495) 123-45-67',
+                        checkIn: today.toISOString().slice(0, 10),
+                        checkOut: tomorrow.toISOString().slice(0, 10),
+                        petType: 'dog',
+                        roomType: 'comfort',
+                        specialRequests: 'Собака боится громких звуков',
+                        status: 'активна',
+                        timestamp: new Date(Date.now() - 3600000).toLocaleString('ru-RU')
+                    },
+                    {
+                        id: Date.now() + 2,
+                        customerName: 'Петрова Мария',
+                        phone: '+7 (916) 555-44-33',
+                        checkIn: tomorrow.toISOString().slice(0, 10),
+                        checkOut: nextWeek.toISOString().slice(0, 10),
+                        petType: 'cat',
+                        roomType: 'standard',
+                        specialRequests: 'Кормить только Royal Canin для кошек',
+                        status: 'подтверждена',
+                        timestamp: new Date().toLocaleString('ru-RU')
+                    },
+                    {
+                        id: Date.now() + 3,
+                        customerName: 'Сидоров Алексей',
+                        phone: '+7 (903) 777-88-99',
+                        checkIn: nextWeek.toISOString().slice(0, 10),
+                        checkOut: new Date(nextWeek.getTime() + 86400000 * 3).toISOString().slice(0, 10),
+                        petType: 'small',
+                        roomType: 'lux',
+                        specialRequests: 'Кролик, требуется особый уход',
+                        status: 'новая',
+                        timestamp: new Date().toLocaleString('ru-RU')
+                    }
+                ];
+                
+                this.bookings.unshift(...testBookings);
+                this.saveBookings();
+                this.applyFilters();
+                this.updateCharts();
+                
+                this.showAlert('Добавлено 3 тестовых бронирования', 'success');
+            },
+            
+            updateCharts() {
+                // Статистика по животным
+                const animalStats = {
+                    'dog': this.bookings.filter(b => b.petType === 'dog').length,
+                    'cat': this.bookings.filter(b => b.petType === 'cat').length,
+                    'small': this.bookings.filter(b => b.petType === 'small').length,
+                    'bird': this.bookings.filter(b => b.petType === 'bird').length,
+                    'other': this.bookings.filter(b => b.petType === 'other').length
+                };
+                
+                // Статистика по номерам
+                const roomStats = {
+                    'standard': this.bookings.filter(b => b.roomType === 'standard').length,
+                    'comfort': this.bookings.filter(b => b.roomType === 'comfort').length,
+                    'lux': this.bookings.filter(b => b.roomType === 'lux').length
+                };
+                
+                // Обновляем текстовую статистику
+                document.getElementById('animalStats').innerHTML = `
+                    <li class="mb-2"><i class="bi bi-dog text-primary-custom"></i> Собаки: ${animalStats.dog}</li>
+                    <li class="mb-2"><i class="bi bi-cat text-primary-custom"></i> Кошки: ${animalStats.cat}</li>
+                    <li class="mb-2"><i class="bi bi-bug text-primary-custom"></i> Мелкие: ${animalStats.small}</li>
+                    <li class="mb-2"><i class="bi bi-egg-fried text-primary-custom"></i> Птицы: ${animalStats.bird}</li>
+                    <li class="mb-2"><i class="bi bi-question-circle text-primary-custom"></i> Другие: ${animalStats.other}</li>
+                `;
+                
+                document.getElementById('roomStats').innerHTML = `
+                    <li class="mb-2"><i class="bi bi-house text-primary-custom"></i> Стандарт: ${roomStats.standard}</li>
+                    <li class="mb-2"><i class="bi bi-house-heart text-primary-custom"></i> Комфорт: ${roomStats.comfort}</li>
+                    <li class="mb-2"><i class="bi bi-house-up text-primary-custom"></i> Люкс: ${roomStats.lux}</li>
+                `;
+                
+                // Создаем графики
+                this.createChart('animalChart', Object.keys(animalStats), Object.values(animalStats), 
+                    ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF'], 'doughnut');
+                this.createChart('roomChart', Object.keys(roomStats), Object.values(roomStats), 
+                    ['#8B4513', '#D2691E', '#A0522D'], 'bar');
+            },
+            
+            createChart(canvasId, labels, data, colors, type = 'doughnut') {
+                const canvas = document.getElementById(canvasId);
+                const ctx = canvas.getContext('2d');
+                
+                // Удаляем старый график если есть
+                if (canvas.chart) {
+                    canvas.chart.destroy();
+                }
+                
+                // Создаем новый график
+                canvas.chart = new Chart(ctx, {
+                    type: type,
+                    data: {
+                        labels: labels.map(label => this.getAnimalName(label) || this.getRoomName(label)),
+                        datasets: [{
+                            data: data,
+                            backgroundColor: colors,
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            },
+            
+            saveBookings() {
+                localStorage.setItem('petHotelBookings', JSON.stringify(this.bookings));
+            },
+            
+            // Вспомогательные функции
+            getAnimalName(code) {
+                const animals = {
+                    'dog': 'Собака',
+                    'cat': 'Кошка',
+                    'small': 'Мелкие животные',
+                    'bird': 'Птицы',
+                    'other': 'Другое'
+                };
+                return animals[code] || code;
+            },
+            
+            getRoomName(code) {
+                const rooms = {
+                    'standard': 'Стандарт',
+                    'comfort': 'Комфорт',
+                    'lux': 'Люкс'
+                };
+                return rooms[code] || code;
+            },
+            
+            getStatusClass(status) {
+                const classes = {
+                    'новая': 'status-new',
+                    'подтверждена': 'status-confirmed',
+                    'активна': 'status-active',
+                    'завершена': 'status-completed',
+                    'отменена': 'status-cancelled'
+                };
+                return classes[status] || '';
+            },
+            
+            getStatusText(status) {
+                const texts = {
+                    'новая': 'Новая',
+                    'подтверждена': 'Подтверждена',
+                    'активна': 'Активна',
+                    'завершена': 'Завершена',
+                    'отменена': 'Отменена'
+                };
+                return texts[status] || status;
+            },
+            
+            showAlert(message, type = 'info') {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+                alertDiv.style.cssText = `
+                    top: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    min-width: 300px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                `;
+                
+                alertDiv.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">${message}</div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+                
+                document.body.appendChild(alertDiv);
+                
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.remove();
+                    }
+                }, 3000);
+            },
+            
+            setupEventListeners() {
+                // Кнопка обновления
+                document.getElementById('refreshBtn').addEventListener('click', () => {
+                    this.loadBookings();
+                    this.showAlert('Данные обновлены', 'info');
+                });
+                
+                // Фильтры
+                document.getElementById('applyFilter').addEventListener('click', () => {
+                    this.applyFilters();
+                });
+                
+                document.getElementById('resetFilter').addEventListener('click', () => {
+                    document.getElementById('filterStatus').value = '';
+                    document.getElementById('filterAnimal').value = '';
+                    document.getElementById('filterRoom').value = '';
+                    document.getElementById('filterDate').value = '';
+                    this.applyFilters();
+                });
+                
+                // Кнопки действий
+                document.addEventListener('click', (e) => {
+                    const target = e.target.closest('button');
+                    if (!target) return;
+                    
+                    const id = parseInt(target.dataset.id);
+                    
+                    if (target.classList.contains('view-btn')) {
+                        this.showDetails(id);
+                    } else if (target.classList.contains('status-btn')) {
+                        this.changeStatus(id);
+                    } else if (target.classList.contains('delete-btn')) {
+                        this.deleteBooking(id);
+                    }
+                });
+                
+                // Кнопки в футере
+                document.getElementById('clearAllBtn').addEventListener('click', () => {
+                    this.clearAllBookings();
+                });
+                
+                document.getElementById('exportBtn').addEventListener('click', () => {
+                    this.exportToJSON();
+                });
+                
+                document.getElementById('testDataBtn').addEventListener('click', () => {
+                    this.addTestData();
+                });
+            }
+        };
+        
+        // ============================================
+        // ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Инициализируем систему защиты
+            AuthSystem.init();
+            
+            // Экспортируем объекты для отладки
+            window.PetHotelAdmin = PetHotelAdmin;
+            window.AuthSystem = AuthSystem;
+            
+            // Функции для консоли
+            window.checkBookings = function() {
+                const data = localStorage.getItem('petHotelBookings');
+                const bookings = data ? JSON.parse(data) : [];
+                console.log('Бронирования в localStorage:', bookings);
+                console.log('Всего бронирований:', bookings.length);
+                return bookings;
+            };
+            
+            console.log('Админ-панель отеля загружена.');
+            console.log('Используйте:');
+            console.log('- PetHotelAdmin - объект админки');
+            console.log('- checkBookings() - проверить бронирования');
+            console.log('Пароль по умолчанию: hotel123');
+        });
+    </script>
+</body>
+</html>

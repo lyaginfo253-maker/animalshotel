@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - ЗооОтель "Уютный Дом"</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-house-heart"></i>
+                ЗооОтель "Уютный Дом"
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Услуги</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="rooms.html">Номера</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="prices.html">Цены</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Галерея</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">Контакты</a>
+                    </li>
+                </ul>
+                <button class="btn btn-primary ms-3" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                    <i class="bi bi-calendar-plus"></i> Забронировать
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Заголовок страницы -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="display-4">Контакты</h1>
+            <p class="lead">Свяжитесь с нами любым удобным способом</p>
+        </div>
+    </section>
+
+    <!-- Контакты и форма -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row">
+                <!-- Контактная информация -->
+                <div class="col-md-5">
+                    <div class="contact-info">
+                        <h3 class="mb-4">Контактная информация</h3>
+                        
+                        <div class="contact-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <div>
+                                <h5>Адрес отеля</h5>
+                                <p>г. Москва, ул. Лесная, д. 15<br>Район "Солнцево", лесопарковая зона</p>
+                                <a href="#map" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-map"></i> Посмотреть на карте
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="bi bi-telephone"></i>
+                            <div>
+                                <h5>Телефоны</h5>
+                                <p>Основной: +7 (495) 123-45-67<br>Мобильный: +7 (916) 123-45-67<br>Факс: +7 (495) 123-45-68</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="bi bi-envelope"></i>
+                            <div>
+                                <h5>Email</h5>
+                                <p>info@pet-hotel.ru<br>booking@pet-hotel.ru<br>support@pet-hotel.ru</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="bi bi-clock"></i>
+                            <div>
+                                <h5>Часы работы</h5>
+                                <p>Прием животных: 9:00 - 21:00<br>Выдача животных: 9:00 - 21:00<br>Администрация: 9:00 - 18:00 (Пн-Пт)<br>Экстренные случаи: 24/7</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <h5>Экстренная связь</h5>
+                            <a href="tel:+79161234567" class="btn btn-danger w-100">
+                                <i class="bi bi-telephone"></i> Экстренный вызов
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Форма обратной связи -->
+                <div class="col-md-7">
+                    <div class="contact-form">
+                        <h3 class="mb-4">Отправить сообщение</h3>
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Ваше имя *</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Телефон *</label>
+                                    <input type="tel" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Тема обращения</label>
+                                <select class="form-select">
+                                    <option value="">Выберите тему</option>
+                                    <option value="booking">Бронирование</option>
+                                    <option value="question">Вопрос по услугам</option>
+                                    <option value="emergency">Срочный вопрос</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Сообщение *</label>
+                                <textarea class="form-control" rows="5" required placeholder="Опишите ваш вопрос или пожелание..."></textarea>
+                            </div>
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                <label class="form-check-label" for="agreeTerms">
+                                    Я согласен на обработку персональных данных
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                Отправить сообщение
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Карта -->
+    <section class="pb-5" id="map">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-center mb-4">Как добраться</h3>
+                    <div class="map-container">
+                        <div style="background: #f8f9fa; height: 400px; display: flex; align-items: center; justify-content: center; position: relative;">
+                            <div class="text-center">
+                                <i class="bi bi-map display-1 text-muted mb-3"></i>
+                                <h5>Карта расположения отеля</h5>
+                                <p class="text-muted">г. Москва, ул. Лесная, д. 15</p>
+                                <div class="mt-3">
+                                    <p class="mb-1"><i class="bi bi-subway"></i> Метро: "Солнцево" (10 минут пешком)</p>
+                                    <p class="mb-1"><i class="bi bi-bus-front"></i> Автобусы: 11, 42, 67 (остановка "Лесная")</p>
+                                    <p class="mb-1"><i class="bi bi-car-front"></i> Парковка: Бесплатная на территории отеля</p>
+                                </div>
+                                <button class="btn btn-primary mt-3" onclick="showRoute()">
+                                    <i class="bi bi-compass"></i> Построить маршрут
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-padding bg-light-custom">
+        <div class="container">
+            <h2 class="text-center mb-5">Часто задаваемые вопросы</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    Что нужно привезти с собой при заселении?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Ветеринарный паспорт с прививками (не старше 1 года), обработка от паразитов (не старше 3 месяцев), любимый корм (если питомец на особой диете), лекарства (если требуются), любимые игрушки.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Можно ли навестить питомца во время его проживания?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Да, по предварительной записи. Посещения возможны ежедневно с 10:00 до 18:00. Рекомендуем не слишком часто навещать питомца, чтобы он быстрее адаптировался.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Принимаете ли вы животных с особенностями здоровья?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Да, мы принимаем животных с особенностями здоровья после консультации с нашим ветеринаром. Необходимо предоставить медицинскую карту и инструкции по уходу.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    Есть ли у вас камеры наблюдения?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Да, вся территория отеля находится под видеонаблюдением 24/7. Также вы можете подключиться к онлайн-трансляции из номера вашего питомца за дополнительную плату.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Социальные сети -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="text-center mb-5">Мы в социальных сетях</h2>
+            <div class="row text-center">
+                <div class="col-md-3 mb-4">
+                    <a href="#" class="text-decoration-none">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <i class="bi bi-instagram display-4 text-danger mb-3"></i>
+                                <h5>Instagram</h5>
+                                <p class="text-muted">Ежедневные фото и истории наших постояльцев</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <a href="#" class="text-decoration-none">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <i class="bi bi-facebook display-4 text-primary mb-3"></i>
+                                <h5>Facebook</h5>
+                                <p class="text-muted">Новости, акции и полезные статьи о питомцах</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <a href="#" class="text-decoration-none">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <i class="bi bi-telegram display-4 text-info mb-3"></i>
+                                <h5>Telegram</h5>
+                                <p class="text-muted">Быстрые уведомления и консультации</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <a href="#" class="text-decoration-none">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <i class="bi bi-whatsapp display-4 text-success mb-3"></i>
+                                <h5>WhatsApp</h5>
+                                <p class="text-muted">Мгновенная связь с администрацией</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>ЗооОтель "Уютный Дом"</h5>
+                    <p>Любящий дом для ваших питомцев на время вашего отсутствия</p>
+                    <div class="mt-3">
+                        <a href="#" class="text-light me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-telegram"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Контакты</h5>
+                    <p><i class="bi bi-geo-alt"></i> г. Москва, ул. Лесная, 15</p>
+                    <p><i class="bi bi-telephone"></i> +7 (495) 123-45-67</p>
+                    <p><i class="bi bi-envelope"></i> info@pet-hotel.ru</p>
+                    <p><i class="bi bi-clock"></i> Круглосуточно</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Быстрые ссылки</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="services.html" class="text-light">Услуги</a></li>
+                        <li><a href="rooms.html" class="text-light">Номера</a></li>
+                        <li><a href="prices.html" class="text-light">Цены</a></li>
+                        <li><a href="gallery.html" class="text-light">Галерея</a></li>
+                        <li><a href="contact.html" class="text-light">Контакты</a></li>
+                        <li><a href="login.html" class="text-light">Админ-панель</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <small>&copy; 2023 ЗооОтель "Уютный Дом". Все права защищены.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно бронирования -->
+<div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Бронирование места</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bookingForm">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Ваше имя *</label>
+            <input type="text" class="form-control" name="customerName" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Телефон *</label>
+            <input type="tel" class="form-control" name="phone" required>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Дата заезда *</label>
+            <input type="date" class="form-control" name="checkIn" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Дата выезда *</label>
+            <input type="date" class="form-control" name="checkOut" required>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Вид животного *</label>
+            <select class="form-select" name="petType" required>
+                <option value="">Выберите животное</option>
+                <option value="dog">Собака</option>
+                <option value="cat">Кошка</option>
+                <option value="small">Мелкие животные</option>
+                <option value="bird">Птицы</option>
+                <option value="other">Другое</option>
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Тип номера *</label>
+            <select class="form-select" name="roomType" required>
+                <option value="">Выберите номер</option>
+                <option value="standard">Стандарт</option>
+                <option value="comfort">Комфорт</option>
+                <option value="lux">Люкс</option>
+            </select>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Особые пожелания</label>
+        <textarea class="form-control" name="specialRequests" rows="3" placeholder="Диета, режим, особенности поведения..."></textarea>
+    </div>
+</form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" form="bookingForm" class="btn btn-primary">Забронировать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        function showRoute() {
+            alert('Для построения маршрута откройте карты на вашем устройстве и введите адрес: г. Москва, ул. Лесная, д. 15');
+        }
+        
+        // Обработка формы обратной связи
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Сообщение отправлено! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

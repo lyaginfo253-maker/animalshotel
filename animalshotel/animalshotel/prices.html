@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цены - ЗооОтель "Уютный Дом"</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-house-heart"></i>
+                ЗооОтель "Уютный Дом"
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Услуги</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="rooms.html">Номера</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="prices.html">Цены</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Галерея</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Контакты</a>
+                    </li>
+                </ul>
+                <button class="btn btn-primary ms-3" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                    <i class="bi bi-calendar-plus"></i> Забронировать
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Заголовок страницы -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="display-4">Наши цены</h1>
+            <p class="lead">Прозрачное ценообразование без скрытых платежей</p>
+        </div>
+    </section>
+
+    <!-- Цены -->
+    <section class="section-padding">
+        <div class="container">
+            <!-- Проживание -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="mb-4">Проживание (за сутки)</h2>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card price-card h-100">
+                        <div class="card-header-custom">
+                            <h5 class="mb-0">Стандарт</h5>
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="display-4 text-primary-custom mb-3">800 ₽</div>
+                            <p>Кошки и мелкие собаки до 5 кг</p>
+                            <div class="price-item">
+                                <span class="price-name">Доп. животное</span>
+                                <span class="price-cost">400 ₽</span>
+                            </div>
+                            <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                Забронировать
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card price-card h-100">
+                        <div class="card-header-custom">
+                            <h5 class="mb-0">Комфорт</h5>
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="display-4 text-primary-custom mb-3">1200 ₽</div>
+                            <p>Собаки до 20 кг</p>
+                            <div class="price-item">
+                                <span class="price-name">Доп. животное</span>
+                                <span class="price-cost">600 ₽</span>
+                            </div>
+                            <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                Забронировать
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card price-card h-100">
+                        <div class="card-header-custom">
+                            <h5 class="mb-0">Люкс</h5>
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="display-4 text-primary-custom mb-3">2000 ₽</div>
+                            <p>Собаки любых размеров</p>
+                            <div class="price-item">
+                                <span class="price-name">Доп. животное</span>
+                                <span class="price-cost">1000 ₽</span>
+                            </div>
+                            <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                Забронировать
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Дополнительные услуги -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="mb-4">Дополнительные услуги</h2>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card price-card h-100">
+                        <div class="card-header-custom">
+                            <h5 class="mb-0">Уход и груминг</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="price-item">
+                                <span class="price-name">Мытье и сушка</span>
+                                <span class="price-cost">800 - 1500 ₽</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-name">Стрижка</span>
+                                <span class="price-cost">1200 - 2500 ₽</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-name">Чистка зубов</span>
+                                <span class="price-cost">500 ₽</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-name">Стрижка когтей</span>
+                                <span class="price-cost">300 ₽</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-name">Чистка ушей</span>
+                                <span class="price-cost">400 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card price-card h-100">
+                        <div class="card-header-custom">
+                            <h5 class="mb-0">Специальные услуги</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="price-item">
+                                <span class="price-name">Онлайн-трансляция</span>
+                                <span class="price-cost">500 ₽/день</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-name">Трансфер (в пределах МКАД)</span>
+                                <span class="price-cost">1000 ₽</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-name">Ветеринарный осмотр</span>
+                                <span class="price-cost">1500 ₽</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-name">Дрессировка (30 мин)</span>
+                                <span class="price-cost">800 ₽</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-name">Фотосессия (5 фото)</span>
+                                <span class="price-cost">1000 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Длительное проживание -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="mb-4">Скидки на длительное проживание</h2>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Срок проживания</th>
+                                    <th>Стандарт</th>
+                                    <th>Комфорт</th>
+                                    <th>Люкс</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>3-7 дней</td>
+                                    <td>-5%</td>
+                                    <td>-5%</td>
+                                    <td>-10%</td>
+                                </tr>
+                                <tr>
+                                    <td>8-14 дней</td>
+                                    <td>-10%</td>
+                                    <td>-10%</td>
+                                    <td>-15%</td>
+                                </tr>
+                                <tr>
+                                    <td>15-30 дней</td>
+                                    <td>-15%</td>
+                                    <td>-15%</td>
+                                    <td>-20%</td>
+                                </tr>
+                                <tr>
+                                    <td>Более 30 дней</td>
+                                    <td>-20%</td>
+                                    <td>-20%</td>
+                                    <td>-25%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Что включено в стоимость -->
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card bg-light-custom border-0 h-100">
+                        <div class="card-body">
+                            <h4 class="mb-4">Что включено в стоимость:</h4>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> 4-разовое кормление</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Свежая вода 24/7</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Ежедневная уборка</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> 3 прогулки в день</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Игры и внимание</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Контроль здоровья</li>
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Отчет хозяину</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card bg-light-custom border-0 h-100">
+                        <div class="card-body">
+                            <h4 class="mb-4">Что необходимо привезти:</h4>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-info-circle text-primary-custom me-2"></i> Ветеринарный паспорт</li>
+                                <li class="mb-2"><i class="bi bi-info-circle text-primary-custom me-2"></i> Прививки (не старше 1 года)</li>
+                                <li class="mb-2"><i class="bi bi-info-circle text-primary-custom me-2"></i> Обработка от паразитов</li>
+                                <li class="mb-2"><i class="bi bi-info-circle text-primary-custom me-2"></i> Любимый корм (при необходимости)</li>
+                                <li class="mb-2"><i class="bi bi-info-circle text-primary-custom me-2"></i> Лекарства (если требуются)</li>
+                                <li class="mb-2"><i class="bi bi-info-circle text-primary-custom me-2"></i> Любимые игрушки</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Примечания -->
+            <div class="alert alert-info">
+                <h5><i class="bi bi-info-circle me-2"></i>Важная информация</h5>
+                <ul class="mb-0">
+                    <li>Цены указаны за 1 животное за 1 сутки</li>
+                    <li>При отмене менее чем за 3 дня - штраф 50%</li>
+                    <li>День заезда и день выезда считаются как 1 день</li>
+                    <li>Скидки не суммируются</li>
+                    <li>Оплата наличными или картой при заселении</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Калькулятор стоимости -->
+    <section class="section-padding bg-light-custom">
+        <div class="container">
+            <h2 class="section-title">Калькулятор стоимости</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <form id="calculatorForm">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Тип номера</label>
+                                        <select class="form-select" id="calcRoomType">
+                                            <option value="800">Стандарт (800 ₽/день)</option>
+                                            <option value="1200">Комфорт (1200 ₽/день)</option>
+                                            <option value="2000">Люкс (2000 ₽/день)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Количество дней</label>
+                                        <input type="number" class="form-control" id="calcDays" value="1" min="1" max="365">
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Количество животных</label>
+                                        <input type="number" class="form-control" id="calcPets" value="1" min="1" max="3">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Дополнительные услуги</label>
+                                        <select class="form-select" id="calcServices">
+                                            <option value="0">Без дополнительных услуг</option>
+                                            <option value="500">Онлайн-трансляция (+500 ₽/день)</option>
+                                            <option value="800">Груминг (+800 ₽)</option>
+                                            <option value="1000">Трансфер (+1000 ₽)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <button type="button" class="btn btn-primary" id="calcButton">
+                                        Рассчитать стоимость
+                                    </button>
+                                </div>
+                            </form>
+                            <div class="mt-4 text-center" id="calcResult" style="display: none;">
+                                <h4 class="text-primary-custom">Итоговая стоимость:</h4>
+                                <div class="display-4 text-primary-custom mb-3" id="totalPrice">0 ₽</div>
+                                <p class="text-muted" id="calcDetails"></p>
+                                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                    <i class="bi bi-calendar-plus"></i> Забронировать
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>ЗооОтель "Уютный Дом"</h5>
+                    <p>Любящий дом для ваших питомцев на время вашего отсутствия</p>
+                    <div class="mt-3">
+                        <a href="#" class="text-light me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-telegram"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Контакты</h5>
+                    <p><i class="bi bi-geo-alt"></i> г. Москва, ул. Лесная, 15</p>
+                    <p><i class="bi bi-telephone"></i> +7 (495) 123-45-67</p>
+                    <p><i class="bi bi-envelope"></i> info@pet-hotel.ru</p>
+                    <p><i class="bi bi-clock"></i> Круглосуточно</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Быстрые ссылки</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="services.html" class="text-light">Услуги</a></li>
+                        <li><a href="rooms.html" class="text-light">Номера</a></li>
+                        <li><a href="prices.html" class="text-light">Цены</a></li>
+                        <li><a href="gallery.html" class="text-light">Галерея</a></li>
+                        <li><a href="contact.html" class="text-light">Контакты</a></li>
+                        <li><a href="login.html" class="text-light">Админ-панель</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <small>&copy; 2023 ЗооОтель "Уютный Дом". Все права защищены.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно бронирования -->
+<div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Бронирование места</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bookingForm">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Ваше имя *</label>
+            <input type="text" class="form-control" name="customerName" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Телефон *</label>
+            <input type="tel" class="form-control" name="phone" required>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Дата заезда *</label>
+            <input type="date" class="form-control" name="checkIn" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Дата выезда *</label>
+            <input type="date" class="form-control" name="checkOut" required>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Вид животного *</label>
+            <select class="form-select" name="petType" required>
+                <option value="">Выберите животное</option>
+                <option value="dog">Собака</option>
+                <option value="cat">Кошка</option>
+                <option value="small">Мелкие животные</option>
+                <option value="bird">Птицы</option>
+                <option value="other">Другое</option>
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Тип номера *</label>
+            <select class="form-select" name="roomType" required>
+                <option value="">Выберите номер</option>
+                <option value="standard">Стандарт</option>
+                <option value="comfort">Комфорт</option>
+                <option value="lux">Люкс</option>
+            </select>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Особые пожелания</label>
+        <textarea class="form-control" name="specialRequests" rows="3" placeholder="Диета, режим, особенности поведения..."></textarea>
+    </div>
+</form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" form="bookingForm" class="btn btn-primary">Забронировать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Калькулятор стоимости
+        document.getElementById('calcButton').addEventListener('click', function() {
+            const roomPrice = parseInt(document.getElementById('calcRoomType').value);
+            const days = parseInt(document.getElementById('calcDays').value);
+            const pets = parseInt(document.getElementById('calcPets').value);
+            const services = parseInt(document.getElementById('calcServices').value);
+            
+            // Рассчитываем базовую стоимость
+            let basePrice = roomPrice * days * pets;
+            
+            // Добавляем дополнительные услуги
+            if (services > 0) {
+                if (services === 500) { // Трансляция - за каждый день
+                    basePrice += services * days;
+                } else { // Остальные услуги - единоразово
+                    basePrice += services;
+                }
+            }
+            
+            // Применяем скидку за длительное проживание
+            let discount = 0;
+            if (days >= 30) discount = 0.2;
+            else if (days >= 15) discount = 0.15;
+            else if (days >= 8) discount = 0.1;
+            else if (days >= 3) discount = 0.05;
+            
+            const discountAmount = Math.floor(basePrice * discount);
+            const totalPrice = basePrice - discountAmount;
+            
+            // Показываем результат
+            document.getElementById('totalPrice').textContent = totalPrice.toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('calcDetails').innerHTML = `
+                ${days} ${getDayWord(days)} × ${roomPrice} ₽ × ${pets} ${getPetWord(pets)}${services > 0 ? ' + дополнительные услуги' : ''}${discount > 0 ? `<br>Скидка ${discount * 100}%: -${discountAmount.toLocaleString('ru-RU')} ₽` : ''}
+            `;
+            document.getElementById('calcResult').style.display = 'block';
+        });
+        
+        function getDayWord(days) {
+            if (days % 10 === 1 && days % 100 !== 11) return 'день';
+            if (days % 10 >= 2 && days % 10 <= 4 && (days % 100 < 10 || days % 100 >= 20)) return 'дня';
+            return 'дней';
+        }
+        
+        function getPetWord(pets) {
+            if (pets === 1) return 'животное';
+            if (pets >= 2 && pets <= 4) return 'животных';
+            return 'животных';
+        }
+    </script>
+</body>
+</html>
